@@ -1,0 +1,12 @@
+Pengunjung membuka Portal STIE Cendikia Bangsa
+  |
+  +--[ Jelajah Profil / Akademik / Admisi ]--> Tampil data dari DB/CMS
+  |                                              (Profil, Prodi aktif, Brosur)
+  |
+  +--[ Buka Kanal Informasi ]
+  |     +-- Berita / Pengumuman / Agenda --> List + Filter + Detail Post
+  |     +-- Galeri --> Grid Foto Kegiatan
+  |     +-- Unduhan Dokumen --> Download Brosur/PDF (+ increment counter)
+  |
+  +--[ Isi Form Kontak ]--> Validasi Input --> Simpan ke `contact_messages`
+                                           --> Kirim notif email ke Admin (opsional)

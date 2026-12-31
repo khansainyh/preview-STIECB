@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #0F2A4A;
+  --color-primary-hover: #163B66;
+  --color-accent: #C89B3C;
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F7F9;
+  --color-border: #E2E5EB;
+  --color-text-primary: #1A202C;
+  --color-text-secondary: #4A5568;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+  }
+}
+
+/* Custom utility classes backed by semantic tokens */
+.bg-primary { background-color: var(--color-primary); }
+.hover\:bg-primary-hover:hover { background-color: var(--color-primary-hover); }
+.text-primary { color: var(--color-primary); }
+.border-primary { border-color: var(--color-primary); }
+
+.bg-accent { background-color: var(--color-accent); }
+.text-accent { color: var(--color-accent); }
+.border-accent { border-color: var(--color-accent); }
+
+.bg-surface { background-color: var(--color-surface); }
+.border-hairline { border-color: var(--color-border); }
+.text-ink { color: var(--color-text-primary); }
+.text-muted { color: var(--color-text-secondary); }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

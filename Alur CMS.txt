@@ -1,0 +1,23 @@
+Admin Login (Email + Password)
+  |
+  +-- Verifikasi Kredensial & Cek `role` (`SUPER_ADMIN` | `CONTENT_ADMIN` | `VERIFIER_ADMIN`)
+        |
+        +--[ Jika CONTENT_ADMIN atau SUPER_ADMIN ]
+        |     --> Kelola Berita, Pengumuman, Agenda (`cms_posts`)
+        |     --> Kelola Galeri (`cms_galleries`) & Unduhan (`cms_downloads`)
+        |     --> Kelola Halaman Profil/Info (`site_pages`)
+        |     --> Publish / Unpublish konten ke Portal Publik
+        |
+        +--[ Jika VERIFIER_ADMIN atau SUPER_ADMIN ]
+        |     --> Buka Tabel Daftar Camaba (`pmb_applications`)
+        |     --> Filter berdasarkan Prodi, Status, atau Kata Kunci
+        |     --> Buka Detail Camaba -> Cek Biodata + Preview Berkas (`pmb_documents`)
+        |     --> Ubah Status:
+        |           * `NEEDS_REVISION` + isi catatan revisi -> Notif Email ke Camaba
+        |           * `VERIFIED` -> Generate No. Pendaftaran (bila belum ada) -> Notif Email
+        |           * `ACCEPTED` / `REJECTED` -> Update hasil seleksi -> Notif Email
+        |     --> Setiap ubah status masuk ke `pmb_status_logs`
+        |     --> Klik "Export Data" -> Filter diterapkan -> Unduh file CSV / XLSX
+        |
+        +--[ Jika SUPER_ADMIN ]
+              --> Kelola Program Studi (`study_programs`), Akun Admin, & Pengaturan Situs

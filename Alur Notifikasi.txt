@@ -1,0 +1,8 @@
+Admin mengubah status aplikasi Camaba di Panel Admin
+  |
+  +--> 1. Update `pmb_applications.status` & `admin_note`
+  +--> 2. Insert baris baru ke `pmb_status_logs` (audit trail)
+  +--> 3. Trigger Service Email (Nodemailer) ke email Camaba
+  |       +-- [Berhasil] --> Catat sukses kirim notif
+  |       +-- [Gagal/SMTP error] --> Log error di server (status DB tetap tersimpan aman)
+  +--> 4. Saat Camaba membuka Dashboard -> Status & catatan langsung tampil real-time

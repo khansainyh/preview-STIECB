@@ -1,0 +1,5 @@
+Camaba berstatus `ACCEPTED` di PMB
+  |
+  +-- (Fase Berikutnya / Student Desk)
+        Data identitas & prodi terpilih dapat dijadikan dasar pembuatan akun mahasiswa aktif
+        tanpa perlu mengulang struktur database inti yang sudah dibangun di Portal Utama.

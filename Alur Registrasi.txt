@@ -1,0 +1,33 @@
+Calon Mahasiswa (Camaba)
+  |
+  +--[ 1. Registrasi Akun ]
+  |     Input: Nama Lengkap, Email, No. WA, Password
+  |     --> Buat record `users` (role: CAMABA) & `pmb_applications` (status: DRAFT)
+  |     --> Kirim email konfirmasi / sambutan (opsional)
+  |
+  +--[ 2. Login ke Dashboard Camaba ]
+        |
+        +--[ Lengkapi Biodata ] --> Simpan ke `pmb_applications` (update progress)
+        |
+        +--[ Pilih Program Studi ] --> Ambil daftar prodi (`is_open_pmb = true`)
+        |                          --> Simpan Pilihan 1 & Pilihan 2 (+ jalur masuk)
+        |
+        +--[ Upload Berkas Bertahap ] --> Validasi tipe (PDF/JPG/PNG) & ukuran file
+        |                             --> Simpan file ke storage privat + catat ke `pmb_documents`
+        |                             --> Bisa cicil upload kapan saja sebelum submit
+        |
+        +--[ Cek Status & Catatan Admin ]
+              |
+              +-- Status `DRAFT` / `NEEDS_REVISION`
+              |     --> Camaba perbaiki data/berkas --> Klik "Kirim / Ajukan Verifikasi"
+              |     --> Status berubah jadi `PENDING_VERIFICATION`
+              |     --> Catat ke `pmb_status_logs`
+              |
+              +-- Status `PENDING_VERIFICATION`
+              |     --> Menunggu pemeriksaan Admin Verifikasi
+              |
+              +-- Status `VERIFIED` / `ACCEPTED` / `REJECTED`
+                    --> Tampil badge status terbaru di dashboard
+                    --> Kirim email notifikasi status ke Camaba
+                    --> Jika `VERIFIED` / `ACCEPTED`: tombol "Cetak Bukti" aktif
+                        (generate tampilan cetak/PDF Bukti Pendaftaran / Penerimaan)
