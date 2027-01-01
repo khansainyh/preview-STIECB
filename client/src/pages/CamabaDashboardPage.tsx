@@ -135,8 +135,8 @@ export function CamabaDashboardPage() {
       <header className="border-b border-hairline bg-white no-print">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
-              <GraduationCap className="h-5 w-5 text-accent" />
+            <Link to="/" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF7F0] border border-hairline p-1">
+              <img src="/logo-mark.png" alt="Logo STIE Cendikia Bangsa" className="h-full w-full object-contain" />
             </Link>
             <div>
               <p className="text-sm font-bold text-primary">Dashboard Calon Mahasiswa</p>

@@ -1,153 +1,268 @@
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CalendarDays, CheckCircle2, Download, FileCheck2 } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  MessageCircle,
+  Send,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 export function AdmisiPage() {
-  const { studyPrograms } = useApp();
-  const openPrograms = studyPrograms.filter((p) => p.isOpenPmb);
+  const { studyPrograms, siteSettings, submitInterestLead } = useApp();
+  const [form, setForm] = useState({
+    fullName: '',
+    phoneWa: '',
+    email: '',
+    originSchool: '',
+    graduationYear: '2026',
+    programInterest: 'S1 Akuntansi (Bisnis Digital & Kewirausahaan)',
+    purpose: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitInterestLead(form);
+    setSubmitted(true);
+    setForm({
+      fullName: '',
+      phoneWa: '',
+      email: '',
+      originSchool: '',
+      graduationYear: '2026',
+      programInterest: 'S1 Akuntansi (Bisnis Digital & Kewirausahaan)',
+      purpose: '',
+    });
+  };
+
+  const waHref = `https://wa.me/${siteSettings.phoneWa.replace(/[^0-9]/g, '').replace(/^0/, '62')}?text=${encodeURIComponent(
+    'Halo Admin PMB STIE Cendikia Bangsa, saya ingin berkonsultasi mengenai pendaftaran S1 Akuntansi.'
+  )}`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
-      <div className="border-b border-hairline pb-8">
+      <div className="border-b border-hairline pb-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-          Admisi & Penerimaan Mahasiswa Baru
+          Penerimaan Mahasiswa Baru (PMB)
         </p>
         <h1 className="mt-1 text-3xl font-bold text-primary sm:text-4xl">
-          Informasi Jalur Masuk & Persyaratan PMB
+          Informasi PMB &amp; Formulir Minat Awal
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-muted">
-          Pendaftaran dilakukan 100% secara online dan bertahap. Anda dapat membuat akun terlebih dahulu, lalu melengkapi biodata dan mengunggah berkas kapan saja sebelum batas gelombang berakhir.
+        <p className="mt-2 max-w-3xl text-base text-muted">
+          Kenali program studi S1 Akuntansi dengan penguatan kompetensi Bisnis Digital dan Kewirausahaan. Silakan isi formulir minat di bawah atau hubungi tim admisi melalui WhatsApp.
         </p>
       </div>
 
-      {/* Jalur Masuk */}
-      <section className="space-y-5">
-        <h2 className="text-xl font-semibold text-primary">Jalur Pendaftaran Tersedia</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {[
-            {
-              title: 'Jalur Reguler',
-              badge: 'Umum',
-              desc: 'Terbuka bagi lulusan SMA/SMK/MA/Paket C tahun 2024–2027. Seleksi berdasarkan kelengkapan administrasi dan tes potensi akademik online.',
-            },
-            {
-              title: 'Jalur Nilai Rapor',
-              badge: 'Bebas Tes',
-              desc: 'Khusus siswa kelas XII dengan rata-rata nilai rapor semester 1–5 minimal 80. Bebas tes tulis masuk dan prioritas verifikasi cepat.',
-            },
-            {
-              title: 'Jalur Prestasi',
-              badge: 'Beasiswa s.d. 50%',
-              desc: 'Diperuntukkan bagi pendaftar dengan prestasi akademik, olahraga, seni, atau organisasi tingkat kota/provinsi/nasional.',
-            },
-          ].map((track, idx) => (
-            <motion.div
-              key={track.title}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: idx * 0.07, ease: 'easeOut' }}
-              whileHover={{ y: -3 }}
-              className="rounded-xl border border-hairline bg-white p-6 transition-shadow hover:shadow-md"
-            >
-              <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                {track.badge}
-              </span>
-              <h3 className="mt-3 text-lg font-semibold text-primary">{track.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{track.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      {/* Notice banner per client requirement */}
+      <ScrollReveal>
+      <div className="flex items-start gap-3 rounded-xl border border-[#FCB418]/50 bg-[#FAF7F0] p-4 text-sm text-primary">
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B87B00]" />
+        <p>
+          <strong>Pemberitahuan Resmi:</strong> Detail biaya kuliah, jadwal gelombang akademik, serta persyaratan pendaftaran lengkap akan diperbarui segera setelah memperoleh penetapan resmi dari pihak STIE Cendikia Bangsa.
+        </p>
+      </div>
+      </ScrollReveal>
 
-      {/* Persyaratan Berkas & Jadwal */}
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="rounded-xl border border-hairline bg-surface p-6 sm:p-8">
-          <div className="mb-4 flex items-center gap-2 text-primary">
-            <FileCheck2 className="h-5 w-5 text-accent" />
-            <h2 className="text-lg font-semibold">Berkas Persyaratan (Format PDF/JPG/PNG)</h2>
-          </div>
-          <ul className="space-y-3 text-sm text-ink">
-            {[
-              'Pas Foto terbaru ukuran 3x4 berlatar belakang merah/biru',
-              'Scan KTP / Kartu Keluarga (KK)',
-              'Scan Rapor Semester 1–5 atau Ijazah / Surat Keterangan Lulus (SKL)',
-              'Sertifikat prestasi pendukung (khusus pendaftar Jalur Prestasi)',
-              'Bukti transfer biaya pendaftaran (opsional / sesuai ketentuan gelombang)',
-            ].map((req) => (
-              <li key={req} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
-                <span>{req}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-xl border border-hairline bg-white p-6 sm:p-8 space-y-5">
-          <div className="flex items-center gap-2 text-primary">
-            <CalendarDays className="h-5 w-5 text-accent" />
-            <h2 className="text-lg font-semibold">Jadwal Gelombang & Prodi Dibuka</h2>
-          </div>
-          <div className="space-y-3 text-sm">
-            <div className="flex items-center justify-between rounded-lg bg-surface p-3.5">
-              <div>
-                <p className="font-semibold text-primary">Gelombang 1 (Early Bird)</p>
-                <p className="text-xs text-muted">1 Januari – 31 Maret 2027</p>
-              </div>
-              <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-semibold text-[#15803D]">
-                Sedang Dibuka
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-hairline p-3.5">
-              <div>
-                <p className="font-semibold text-primary">Gelombang 2 (Reguler)</p>
-                <p className="text-xs text-muted">1 April – 30 Juni 2027</p>
-              </div>
-              <span className="text-xs font-medium text-muted">Akan Datang</span>
-            </div>
-          </div>
-
-          <div className="pt-2">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
-              Program Studi Dibuka Saat Ini:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {openPrograms.map((p) => (
+      {/* Main Split: Info & Lead Capture Form */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left: Overview & Tracks */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28 }}
+          className="lg:col-span-5 space-y-6"
+        >
+          <div className="rounded-xl border border-hairline bg-beige p-6 space-y-4">
+            <h2 className="text-lg font-bold text-primary">Program Studi Tersedia</h2>
+            {studyPrograms.map((p) => (
+              <div key={p.id} className="rounded-lg bg-white p-4 border border-hairline">
+                <p className="text-xs font-bold text-accent">{p.degreeLevel} • {p.code}</p>
+                <p className="text-base font-bold text-primary">{p.name}</p>
+                <p className="mt-1 text-xs text-muted">{p.shortDescription}</p>
                 <Link
-                  key={p.id}
                   to={`/akademik/${p.slug}`}
-                  className="rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-white transition-colors"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                 >
-                  {p.name}
+                  Lihat Gambaran Prodi <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              ))}
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-hairline bg-white p-6 space-y-3">
+            <h3 className="text-base font-bold text-primary">Kanal Konsultasi &amp; Unduhan</h3>
+            <p className="text-xs text-muted leading-relaxed">
+              Ingin bertanya cepat seputar jadwal atau brosur ringkas? Hubungi admin resmi kami atau unduh dokumen panduan PDF.
+            </p>
+            <div className="flex flex-col gap-2.5 pt-1">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]"
+              >
+                <MessageCircle className="h-4 w-4" /> Hubungi WhatsApp Admisi
+              </a>
+              <Link
+                to="/informasi/unduhan"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-hairline bg-beige-soft px-4 py-2.5 text-sm font-semibold text-primary hover:bg-beige"
+              >
+                <Download className="h-4 w-4" /> Unduh Brosur &amp; Panduan PDF
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </motion.div>
 
-      {/* CTA Banner */}
-      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary p-8 text-white sm:flex-row sm:items-center">
-        <div>
-          <h2 className="text-xl font-bold">Siap Memulai Pendaftaran?</h2>
-          <p className="mt-1 text-sm text-white/80">
-            Buat akun PMB sekarang atau unduh brosur resmi untuk mempelajari rincian biaya kuliah.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to="/informasi/unduhan"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
+        {/* Right: Lead Capture Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, delay: 0.08 }}
+          className="lg:col-span-7"
+        >
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-hairline bg-white p-6 sm:p-8 shadow-xs space-y-5"
           >
-            <Download className="h-4 w-4" /> Unduh Brosur
-          </Link>
-          <Link
-            to="/pmb/auth"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-primary hover:opacity-95"
-          >
-            Daftar Sekarang <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+            <div>
+              <h2 className="text-xl font-bold text-primary">Formulir Minat Calon Mahasiswa</h2>
+              <p className="mt-1 text-xs text-muted">
+                Data Anda tersimpan aman di sistem dashboard admin PMB untuk kebutuhan tindak lanjut konsultasi pendaftaran.
+              </p>
+            </div>
+
+            {submitted && (
+              <div className="flex items-start gap-2.5 rounded-xl bg-[#DCFCE7] p-4 text-sm font-medium text-[#15803D]">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+                <div>
+                  <p className="font-bold">Terima kasih! Data minat Anda berhasil dikirim.</p>
+                  <p className="text-xs mt-0.5">
+                    Data telah masuk ke Dashboard Admin PMB (tab <em>Leads / Minat</em>) untuk ditindaklanjuti tim kami.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Nama Lengkap <span className="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={form.fullName}
+                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  placeholder="Nama sesuai KTP/Ijazah"
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Nomor WhatsApp <span className="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={form.phoneWa}
+                  onChange={(e) => setForm({ ...form, phoneWa: e.target.value })}
+                  placeholder="0812..."
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Alamat Email <span className="text-muted font-normal">(opsional)</span>
+                </label>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="email@contoh.com"
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Tahun Kelulusan <span className="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={form.graduationYear}
+                  onChange={(e) => setForm({ ...form, graduationYear: e.target.value })}
+                  placeholder="Contoh: 2026"
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Asal Sekolah / Instansi <span className="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={form.originSchool}
+                  onChange={(e) => setForm({ ...form, originSchool: e.target.value })}
+                  placeholder="SMA / SMK / MA / Instansi"
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-ink">
+                  Program Studi / Bidang Diminati
+                </label>
+                <select
+                  value={form.programInterest}
+                  onChange={(e) => setForm({ ...form, programInterest: e.target.value })}
+                  className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+                >
+                  <option value="S1 Akuntansi (Bisnis Digital & Kewirausahaan)">
+                    S1 Akuntansi (Bisnis Digital &amp; Kewirausahaan)
+                  </option>
+                  <option value="S1 Akuntansi">S1 Akuntansi</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-ink">
+                Tujuan / Pertanyaan yang Ingin Disampaikan <span className="text-[#B91C1C]">*</span>
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={form.purpose}
+                onChange={(e) => setForm({ ...form, purpose: e.target.value })}
+                placeholder="Contoh: Ingin mengetahui jadwal resmi pendaftaran, estimasi biaya kuliah, atau informasi beasiswa."
+                className="w-full rounded-lg border border-hairline px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p className="text-[11px] text-muted max-w-sm">
+                Dengan mengirim formulir ini, data Anda hanya digunakan untuk keperluan tindak lanjut informasi PMB sesuai perlindungan data pribadi.
+              </p>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#082854] px-6 py-3 text-sm font-bold text-white hover:bg-[#00488C]"
+              >
+                <Send className="h-4 w-4" /> Kirim Formulir Minat
+              </button>
+            </div>
+          </form>
+        </motion.div>
       </div>
     </div>
   );

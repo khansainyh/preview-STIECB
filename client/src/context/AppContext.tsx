@@ -3,17 +3,23 @@ import {
   demoUsers,
   initialApplications,
   initialDownloads,
+  initialFacilities,
   initialGalleries,
+  initialLeads,
   initialLecturers,
+  initialPartners,
   initialPosts,
   initialSiteSettings,
   initialStudyPrograms,
 } from '../data/mockData';
 import type {
+  CampusFacility,
+  CampusPartner,
   CmsDownload,
   CmsGallery,
   CmsPost,
   DocType,
+  InterestLead,
   Lecturer,
   PmbApplication,
   PmbDocument,
@@ -51,6 +57,9 @@ interface AppContextValue {
   addStudyProgram: (program: Omit<StudyProgram, 'id' | 'displayOrder'>) => void;
 
   lecturers: Lecturer[];
+  facilities: CampusFacility[];
+  partners: CampusPartner[];
+
   posts: CmsPost[];
   addPost: (post: Omit<CmsPost, 'id' | 'publishedAt' | 'authorName'>) => void;
   togglePostPublish: (id: number) => void;
@@ -65,12 +74,14 @@ interface AppContextValue {
   updateMyBiodata: (patch: Partial<PmbApplication>) => void;
   uploadMyDocument: (docType: DocType, label: string, file: File) => void;
   submitMyApplication: () => void;
-
   updateApplicationStatus: (
     applicationId: number,
     newStatus: PmbStatus,
     note: string
   ) => void;
+
+  leads: InterestLead[];
+  submitInterestLead: (lead: Omit<InterestLead, 'id' | 'createdAt'>) => void;
 
   contactMessages: ContactMessage[];
   sendContactMessage: (msg: Omit<ContactMessage, 'id' | 'createdAt'>) => void;
@@ -84,10 +95,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(initialSiteSettings);
   const [studyPrograms, setStudyPrograms] = useState<StudyProgram[]>(initialStudyPrograms);
   const [lecturers] = useState<Lecturer[]>(initialLecturers);
+  const [facilities] = useState<CampusFacility[]>(initialFacilities);
+  const [partners] = useState<CampusPartner[]>(initialPartners);
   const [posts, setPosts] = useState<CmsPost[]>(initialPosts);
   const [galleries] = useState<CmsGallery[]>(initialGalleries);
   const [downloads, setDownloads] = useState<CmsDownload[]>(initialDownloads);
   const [applications, setApplications] = useState<PmbApplication[]>(initialApplications);
+  const [leads, setLeads] = useState<InterestLead[]>(initialLeads);
   const [contactMessages, setContactMessages] = useState<ContactMessage[]>([]);
 
   const loginAsDemo = (email: string) => {
@@ -121,7 +135,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       applicantName: newUser.fullName,
       applicantEmail: newUser.email,
       applicantWa: newUser.phoneWa || '',
-      choice1ProgramId: null,
+      choice1ProgramId: studyPrograms[0]?.id ?? null,
       choice2ProgramId: null,
       admissionTrack: 'Jalur Reguler',
       nik: '',
@@ -306,6 +320,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const submitInterestLead = (lead: Omit<InterestLead, 'id' | 'createdAt'>) => {
+    setLeads((prev) => [
+      { ...lead, id: Date.now(), createdAt: new Date().toISOString() },
+      ...prev,
+    ]);
+  };
+
   const sendContactMessage = (msg: Omit<ContactMessage, 'id' | 'createdAt'>) => {
     setContactMessages((prev) => [
       { ...msg, id: Date.now(), createdAt: new Date().toISOString() },
@@ -326,6 +347,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         toggleProgramPmb,
         addStudyProgram,
         lecturers,
+        facilities,
+        partners,
         posts,
         addPost,
         togglePostPublish,
@@ -339,6 +362,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         uploadMyDocument,
         submitMyApplication,
         updateApplicationStatus,
+        leads,
+        submitInterestLead,
         contactMessages,
         sendContactMessage,
       }}

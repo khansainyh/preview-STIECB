@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 export function KontakPage() {
   const { siteSettings, sendContactMessage } = useApp();
@@ -32,7 +33,7 @@ export function KontakPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-5 space-y-5">
+        <ScrollReveal className="lg:col-span-5 space-y-5">
           <div className="rounded-xl border border-hairline bg-surface p-6 space-y-4">
             <h2 className="text-lg font-semibold text-primary">Informasi Resmi</h2>
             <div className="space-y-3 text-sm text-muted">
@@ -57,14 +58,14 @@ export function KontakPage() {
 
           <div className="overflow-hidden rounded-xl border border-hairline bg-surface p-6 text-center">
             <MapPin className="mx-auto h-8 w-8 text-primary/40" />
-            <p className="mt-2 text-sm font-semibold text-primary">Lokasi Kampus Depok</p>
+            <p className="mt-2 text-sm font-semibold text-primary">Lokasi Kampus Jakarta Timur</p>
             <p className="mt-1 text-xs text-muted">
-              Area embed Google Maps resmi akan disematkan di sini saat asset lokasi final dari klien masuk.
+              {siteSettings.address}
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="lg:col-span-7">
+        <ScrollReveal delay={0.1} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             className="rounded-xl border border-hairline bg-white p-6 sm:p-8 space-y-4"
@@ -146,7 +147,7 @@ export function KontakPage() {
               <Send className="h-4 w-4" /> Kirim Pesan
             </button>
           </form>
-        </div>
+        </ScrollReveal>
       </div>
     </div>
   );

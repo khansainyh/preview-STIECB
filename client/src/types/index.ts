@@ -28,11 +28,13 @@ export interface StudyProgram {
   degreeLevel: 'D3' | 'S1' | 'S2';
   accreditation: string;
   shortDescription: string;
+  competencies?: string[];
   curriculumSummary: string[];
   careerProspects: string[];
   isOpenPmb: boolean;
   displayOrder: number;
   tuitionEstimate?: string;
+  statusNotice?: string;
 }
 
 export interface PmbDocument {
@@ -87,6 +89,18 @@ export interface PmbApplication {
   statusLogs: PmbStatusLog[];
 }
 
+export interface InterestLead {
+  id: number;
+  fullName: string;
+  phoneWa: string;
+  email: string;
+  originSchool: string;
+  graduationYear: string;
+  programInterest: string;
+  purpose: string;
+  createdAt: string;
+}
+
 export type PostType = 'NEWS' | 'ANNOUNCEMENT' | 'EVENT';
 
 export interface CmsPost {
@@ -138,4 +152,21 @@ export interface Lecturer {
   role: string;
   expertise: string;
   education: string;
+  photoUrl: string;
+  bio: string;
+}
+
+export interface CampusFacility {
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  imageUrl: string;
+}
+
+export interface CampusPartner {
+  id: number;
+  name: string;
+  sector: string;
+  collaborationType: string;
 }

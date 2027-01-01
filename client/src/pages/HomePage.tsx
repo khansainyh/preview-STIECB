@@ -2,16 +2,21 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Award,
   Briefcase,
   Building2,
   Calendar,
+  CheckCircle2,
+  Laptop,
   MapPin,
+  PlayCircle,
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ScrollReveal } from '../components/ScrollReveal';
 
 const HERO_SLIDES = [
   {
@@ -19,20 +24,20 @@ const HERO_SLIDES = [
     caption: 'Kampus Utama STIE Cendikia Bangsa',
   },
   {
-    url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80',
+    url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80',
     caption: 'Suasana Perkuliahan & Kolaborasi Mahasiswa',
   },
   {
     url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=80',
-    caption: 'Pengukuhan Wisudawan Berprestasi',
+    caption: 'Pengukuhan Wisudawan STIE Cendikia Bangsa',
   },
 ];
 
 const fadeUp = {
-  initial: { opacity: 0, y: 12 },
+  initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-40px' },
-  transition: { duration: 0.28, ease: 'easeOut' as const },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 export function HomePage() {
@@ -43,16 +48,13 @@ export function HomePage() {
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, []);
 
   const publishedPosts = posts.filter((p) => p.isPublished);
-  // Duplicate items for seamless infinite marquee scroll
   const marqueePosts = [...publishedPosts, ...publishedPosts];
-
-  const flagshipPrograms = studyPrograms.filter((p) => p.degreeLevel === 'S1');
-  const otherPrograms = studyPrograms.filter((p) => p.degreeLevel !== 'S1');
+  const flagship = studyPrograms[0];
 
   const getPostRoute = (type: string, slug: string) => {
     if (type === 'NEWS') return `/informasi/berita?post=${slug}`;
@@ -62,8 +64,8 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Full-Bleed Moving Background Gallery Hero */}
-      <section className="relative min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden bg-[#0F2A4A] text-white">
+      {/* 1. Full-Bleed Moving Background Gallery Hero (Logo Navy #082854 + Bright Photo) */}
+      <section className="relative min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden bg-[#082854] text-white">
         <AnimatePresence mode="sync">
           <motion.img
             key={HERO_SLIDES[heroIdx].url}
@@ -80,12 +82,12 @@ export function HomePage() {
           />
         </AnimatePresence>
 
-        {/* Directional Navy Scrim: keeps text readable on the left while letting the photo shine on the right */}
+        {/* Directional Navy Scrim: keeps text crisp while showing the photo clearly */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(15,42,74,0.86) 0%, rgba(15,42,74,0.58) 52%, rgba(15,42,74,0.22) 100%)',
+              'linear-gradient(90deg, rgba(8,40,84,0.88) 0%, rgba(8,40,84,0.58) 52%, rgba(8,40,84,0.20) 100%)',
           }}
         />
 
@@ -96,50 +98,49 @@ export function HomePage() {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="max-w-3xl space-y-6"
           >
-            <div className="inline-flex items-center gap-2.5 border-l-2 border-[#C89B3C] pl-3 text-xs font-semibold uppercase tracking-wider text-[#C89B3C]">
-              <span>Penerimaan Mahasiswa Baru • TA 2027/2028</span>
+            <div className="inline-flex items-center gap-2.5 border-l-2 border-[#FCB418] pl-3 text-xs font-semibold uppercase tracking-wider text-[#FCB418]">
+              <span>Program Studi S1 Akuntansi • STIE Cendikia Bangsa</span>
             </div>
 
-            <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-              Pendidikan Tinggi Ekonomi &amp; Bisnis yang Terukur dan Siap Industri.
+            <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+              Akuntansi Modern dengan Penguatan Bisnis Digital &amp; Kewirausahaan.
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {siteSettings.tagline}. Daftar secara bertahap dan pantau progres seleksi Anda secara transparan dari portal resmi {siteSettings.siteName}.
+            <p className="max-w-xl text-base leading-relaxed text-[#FAF7F0]/90 sm:text-lg">
+              {siteSettings.tagline}. Kenali profil kampus, keunggulan akademik, dan sampaikan minat pendaftaran Anda melalui portal resmi.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                to="/pmb/auth"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#C89B3C] px-6 py-3.5 text-sm font-bold text-[#0F2A4A] shadow-sm transition-all hover:brightness-105"
+                to="/admisi"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FCB418] px-6 py-3.5 text-sm font-bold text-[#082854] shadow-sm transition-colors hover:bg-[#E5A10D]"
               >
                 Daftar Sekarang
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/akademik"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/35 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
               >
-                Jelajahi Program Studi
+                Pelajari S1 Akuntansi
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Bottom Bar: Slide Indicators & Quick Stats */}
-          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-white/20 pt-6 sm:flex-row sm:items-center">
             <div className="grid grid-cols-3 gap-6 sm:gap-10 text-white">
               <div>
-                <p className="text-xl font-bold">4 Prodi</p>
-                <p className="text-xs text-white/70">Vokasi D3, S1 &amp; S2</p>
+                <p className="text-lg sm:text-xl font-bold text-[#FCB418]">S1 Akuntansi</p>
+                <p className="text-xs text-white/80">Program Studi Utama</p>
               </div>
               <div>
-                <p className="text-xl font-bold">15+ Mitra</p>
-                <p className="text-xs text-white/70">Magang Bersertifikat</p>
+                <p className="text-lg sm:text-xl font-bold">Bisnis Digital</p>
+                <p className="text-xs text-white/80">Penguatan Kompetensi</p>
               </div>
               <div>
-                <p className="text-xl font-bold">92%</p>
-                <p className="text-xs text-white/70">Serapan Lulusan</p>
+                <p className="text-lg sm:text-xl font-bold">Wirausaha</p>
+                <p className="text-xs text-white/80">Berorientasi Praktik</p>
               </div>
             </div>
 
@@ -151,7 +152,7 @@ export function HomePage() {
                   aria-label={`Slide ${idx + 1}`}
                   onClick={() => setHeroIdx(idx)}
                   className={`h-2 rounded-full transition-all ${
-                    heroIdx === idx ? 'w-8 bg-[#C89B3C]' : 'w-2 bg-white/40 hover:bg-white/70'
+                    heroIdx === idx ? 'w-8 bg-[#FCB418]' : 'w-2 bg-white/45 hover:bg-white/80'
                   }`}
                 />
               ))}
@@ -160,18 +161,18 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Institutional Character — Asymmetric Editorial Layout */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* 2. Institutional Character — Warm Beige Surface */}
+      <section className="bg-white mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <motion.div {...fadeUp} className="lg:col-span-5 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               Komitmen Akademik
             </p>
             <h2 className="text-2xl font-bold leading-snug text-primary sm:text-3xl">
-              Fondasi keilmuan ekonomi yang dipadukan dengan praktik bisnis aktual.
+              Memadukan Akuntansi, Bisnis Digital, dan Jiwa Kewirausahaan.
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Setiap program studi dirancang bersama praktisi keuangan, akuntan beregister, dan pimpinan industri agar lulusan siap bersaing di dunia kerja maupun kewirausahaan.
+              Dirancang agar lulusan tidak hanya cakap menyusun dan menganalisis laporan keuangan, namun juga adaptif terhadap teknologi bisnis modern dan siap membangun usaha mandiri.
             </p>
           </motion.div>
 
@@ -179,18 +180,18 @@ export function HomePage() {
             {[
               {
                 num: '01',
-                title: 'Akreditasi Resmi BAN-PT & LAMEMBA',
-                desc: 'Penjaminan mutu akademik berkala dengan kurikulum yang diperbarui setiap dua tahun mengikuti standar industri.',
+                title: 'Akuntansi Keuangan, Audit & Perpajakan',
+                desc: 'Pondasi kuat pelaporan keuangan, pengendalian internal, dan literasi perpajakan sesuai kebutuhan dunia usaha.',
               },
               {
                 num: '02',
-                title: 'Laboratorium Akuntansi, Pajak & Pasar Modal',
-                desc: 'Mahasiswa berlatih langsung menggunakan software pembukuan, simulasi Coretax/e-SPT, dan Galeri Investasi.',
+                title: 'Penguatan Kompetensi Bisnis Digital',
+                desc: 'Pengenalan sistem informasi akuntansi berbasis cloud, transformasi digital, dan analisis data bisnis.',
               },
               {
                 num: '03',
-                title: 'Dosen Akademisi & Praktisi Aktif',
-                desc: 'Bimbingan langsung oleh doktor ilmu ekonomi, akuntan publik (CA), dan konsultan pajak bersertifikat (BKP).',
+                title: 'Kewirausahaan & Praktik Terapan',
+                desc: 'Membekali mahasiswa dengan pola pikir kreatif, pengelolaan keuangan UMKM, serta inkubasi model bisnis.',
               },
             ].map((item, idx) => (
               <motion.div
@@ -199,7 +200,7 @@ export function HomePage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.3, delay: idx * 0.08, ease: 'easeOut' }}
-                className="group flex items-start gap-5 py-5 transition-colors hover:bg-surface/50 px-2 -mx-2 rounded-lg"
+                className="group flex items-start gap-5 py-5 transition-colors hover:bg-beige-soft px-3 -mx-3 rounded-lg"
               >
                 <span className="font-mono text-xs font-bold text-accent pt-1 transition-transform group-hover:translate-x-0.5">
                   {item.num}
@@ -214,96 +215,89 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Program Studi — Hierarchy-driven */}
-      <section className="border-y border-hairline bg-surface py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Program Studi
-              </p>
-              <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">
-                Pilihan Pendidikan Tinggi
-              </h2>
+      {/* 3. Program Studi S1 Akuntansi (Warm Beige Section #F4EFE4) */}
+      {flagship && (
+        <section className="border-y border-hairline bg-beige py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+                  Akademik &amp; Program Studi
+                </p>
+                <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">
+                  Program Studi {flagship.name}
+                </h2>
+              </div>
+              <Link
+                to={`/akademik/${flagship.slug}`}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Lihat gambaran lengkap <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              to="/akademik"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+
+            <motion.div
+              {...fadeUp}
+              className="grid grid-cols-1 gap-8 rounded-2xl border border-hairline bg-white p-7 sm:p-10 lg:grid-cols-12"
             >
-              Lihat semua program studi <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="rounded-md bg-[#082854] px-3 py-1 text-xs font-bold text-white">
+                    {flagship.degreeLevel} • {flagship.code}
+                  </span>
+                  <span className="rounded-md bg-beige px-3 py-1 text-xs font-semibold text-primary">
+                    Penguatan Bisnis Digital &amp; Kewirausahaan
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-primary">{flagship.name}</h3>
+                <p className="text-sm leading-relaxed text-muted">{flagship.shortDescription}</p>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {flagshipPrograms.map((prodi, idx) => (
-              <motion.div
-                key={prodi.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.3, delay: idx * 0.08, ease: 'easeOut' }}
-                whileHover={{ y: -3 }}
-                className="group flex flex-col justify-between rounded-xl border border-hairline bg-white p-7 transition-shadow hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-hairline pb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                      Program Sarjana ({prodi.degreeLevel}) • {prodi.code}
-                    </span>
-                    <span className="text-xs font-semibold text-[#15803D]">
-                      {prodi.isOpenPmb ? 'PMB Dibuka' : 'Tutup'}
-                    </span>
+                <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
+                  {flagship.careerProspects.map((career) => (
+                    <div key={career} className="flex items-center gap-2 text-sm text-ink">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B87B00]" />
+                      <span>{career}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {flagship.statusNotice && (
+                  <div className="mt-4 flex items-start gap-2.5 rounded-lg bg-beige-soft border border-hairline p-3.5 text-xs text-muted">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-[#B87B00] mt-0.5" />
+                    <span>{flagship.statusNotice}</span>
                   </div>
-                  <h3 className="mt-4 text-xl font-bold text-primary">{prodi.name}</h3>
-                  <p className="mt-1 text-xs font-medium text-muted">{prodi.accreditation}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {prodi.shortDescription}
-                  </p>
-                </div>
+                )}
+              </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4">
-                  <span className="text-xs font-medium text-ink">{prodi.tuitionEstimate}</span>
-                  <Link
-                    to={`/akademik/${prodi.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Kurikulum &amp; Prospek <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="divide-y divide-hairline rounded-xl border border-hairline bg-white">
-            {otherPrograms.map((prodi) => (
-              <div
-                key={prodi.id}
-                className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2.5">
-                    <span className="rounded bg-surface px-2 py-0.5 text-xs font-bold text-primary">
-                      {prodi.degreeLevel}
-                    </span>
-                    <h3 className="text-base font-bold text-primary">{prodi.name}</h3>
-                    <span className="text-xs text-muted">• {prodi.accreditation}</span>
+              <div className="lg:col-span-5 flex flex-col justify-between rounded-xl bg-beige-soft border border-hairline p-6 space-y-5">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                    <Laptop className="h-4 w-4 text-accent" />
+                    <span>Fokus Penguatan Kompetensi</span>
                   </div>
-                  <p className="text-sm text-muted">{prodi.shortDescription}</p>
+                  <ul className="space-y-2.5 text-xs leading-relaxed text-ink">
+                    {flagship.competencies?.map((c) => (
+                      <li key={c} className="rounded-lg bg-white border border-hairline px-3.5 py-2.5 font-medium">
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+
                 <Link
-                  to={`/akademik/${prodi.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  to="/admisi"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#082854] px-5 py-3 text-sm font-semibold text-white hover:bg-[#00488C]"
                 >
-                  Detail <ArrowRight className="h-3.5 w-3.5" />
+                  Isi Formulir Minat PMB <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-            ))}
+            </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* 4. Keunggulan & Peluang Karier (USP Kampus) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* 4. Nilai Tambah & Video Profil Kampus */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <motion.div {...fadeUp} className="lg:col-span-4 space-y-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
@@ -313,13 +307,13 @@ export function HomePage() {
               Peluang Nyata Saat Bergabung Bersama Kami
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Lebih dari sekadar perkuliahan di kelas, mahasiswa mendapatkan akses jalur percepatan karier, sertifikasi profesi, dan dukungan beasiswa.
+              Didukung fasilitas praktikum, jejaring kemitraan industri, dan pembinaan kewirausahaan yang terarah.
             </p>
             <Link
-              to="/admisi"
+              to="/fasilitas"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
-              Cek Jalur &amp; Beasiswa Masuk <ArrowRight className="h-4 w-4" />
+              Jelajahi Fasilitas Kampus <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
 
@@ -328,26 +322,26 @@ export function HomePage() {
               {
                 icon: Briefcase,
                 tag: 'KARIER INDUSTRI',
-                title: 'Magang Bersertifikat 15+ Perusahaan',
-                desc: 'Konversi hingga 20 SKS melalui program magang terstruktur di sektor perbankan, fintech, dan Kantor Akuntan Publik.',
+                title: 'Kesiapan Kerja & Magang',
+                desc: 'Penjajakan kolaborasi magang bersama KAP, konsultan pajak, perbankan, dan pelaku bisnis digital.',
               },
               {
                 icon: Award,
-                tag: 'BEASISWA',
-                title: 'Beasiswa Prestasi hingga 50%',
-                desc: 'Potongan biaya kuliah khusus bagi pendaftar berprestasi akademik, non-akademik, maupun jalur nilai rapor unggulan.',
+                tag: 'KOMPETENSI',
+                title: 'Penguatan Akuntansi Digital',
+                desc: 'Pelatihan penggunaan aplikasi akuntansi modern serta literasi pelaporan keuangan berbasis teknologi.',
               },
               {
                 icon: TrendingUp,
-                tag: 'SERTIFIKASI',
-                title: 'Sertifikasi Kompetensi Profesi',
-                desc: 'Bekal uji sertifikasi Brevet Pajak A/B, Teknisi Akuntansi, dan Manajemen Pemasaran Digital sebelum lulus.',
+                tag: 'KEWIRAUSAHAAN',
+                title: 'Pembinaan Bisnis & UMKM',
+                desc: 'Pendampingan merancang rencana bisnis, pengelolaan arus kas usaha, dan pemasaran digital.',
               },
               {
                 icon: Building2,
-                tag: 'EKOSISTEM BISNIS',
-                title: 'Inkubator Bisnis & Jaringan Alumni',
-                desc: 'Pendampingan merintis usaha mahasiswa serta koneksi langsung ke jaringan alumni di BUMN dan korporasi nasional.',
+                tag: 'MITRA & ALUMNI',
+                title: 'Jejaring Kolaborasi',
+                desc: 'Koneksi dengan praktisi industri, kuliah tamu, serta komunitas kewirausahaan mahasiswa.',
               },
             ].map((item, idx) => (
               <motion.div
@@ -357,7 +351,7 @@ export function HomePage() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.3, delay: idx * 0.07, ease: 'easeOut' }}
                 whileHover={{ y: -3 }}
-                className="group rounded-xl border border-hairline bg-white p-6 transition-all hover:border-primary/30 hover:shadow-md"
+                className="rounded-xl border border-hairline bg-white p-6 transition-all hover:border-primary/30 hover:shadow-md"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-accent">
@@ -371,10 +365,50 @@ export function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* Video Profil Kampus Preview */}
+        <motion.div
+          {...fadeUp}
+          className="grid grid-cols-1 gap-8 items-center rounded-2xl border border-hairline bg-beige-soft p-6 sm:p-10 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-5 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+              Video Profil Kampus
+            </p>
+            <h2 className="text-2xl font-bold text-primary">
+              Kenali Lebih Dekat Lingkungan STIE Cendikia Bangsa
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Slot embed video profil kampus dan dokumentasi kegiatan mahasiswa. Link YouTube resmi dapat langsung diperbarui melalui CMS setelah aset video klien siap.
+            </p>
+            <Link
+              to="/informasi/galeri"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            >
+              Lihat Galeri &amp; Video <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-hairline bg-[#082854]">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+                alt="Thumbnail Video Profil Kampus"
+                className="h-full w-full object-cover opacity-65"
+              />
+              <Link
+                to="/informasi/galeri"
+                className="absolute inline-flex items-center gap-2.5 rounded-full bg-[#FCB418] px-6 py-3 text-sm font-bold text-[#082854] shadow-lg transition-transform hover:scale-105"
+              >
+                <PlayCircle className="h-5 w-5" />
+                Video Profil Kampus (Preview)
+              </Link>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* 5. Kanal Informasi dengan Gambar & Auto-Scroll Carousel */}
-      <section className="border-t border-hairline bg-surface py-16 overflow-hidden">
+      {/* 5. Kanal Informasi Auto-Scroll Marquee */}
+      <section className="border-t border-hairline bg-beige py-16 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
@@ -399,7 +433,6 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Auto-scrolling horizontal strip (pauses on hover) */}
         <div
           className="relative w-full overflow-hidden"
           onMouseEnter={() => setPauseCarousel(true)}
@@ -412,7 +445,7 @@ export function HomePage() {
               x: {
                 repeat: Infinity,
                 repeatType: 'loop',
-                duration: 32,
+                duration: 30,
                 ease: 'linear',
               },
             }}
@@ -430,7 +463,7 @@ export function HomePage() {
                     alt={post.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded-md bg-[#0F2A4A]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span className="absolute left-3 top-3 rounded-md bg-[#082854]/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FCB418]">
                     {post.postType === 'NEWS'
                       ? 'Berita'
                       : post.postType === 'ANNOUNCEMENT'
@@ -474,25 +507,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Pre-Footer CTA Section */}
+      {/* 6. Pre-Footer CTA */}
       <section className="border-t border-hairline bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-8 rounded-2xl bg-[#0F2A4A] px-8 py-12 text-white sm:px-12 lg:flex-row lg:items-center">
+          <ScrollReveal>
+          <div className="flex flex-col justify-between gap-8 rounded-2xl bg-[#082854] px-8 py-12 text-white sm:px-12 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#C89B3C]">
-                PMB Gelombang 1 • Tahun Akademik 2027/2028
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FCB418]">
+                Penerimaan Mahasiswa Baru • {siteSettings.siteName}
               </p>
               <h2 className="text-2xl font-bold leading-snug sm:text-3xl">
-                Siap Memulai Langkah Akademik Anda di {siteSettings.siteName}?
+                Tertarik Bergabung di Program Studi S1 Akuntansi?
               </h2>
               <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-                Buat akun pendaftaran sekarang untuk mengamankan kuota Gelombang 1, atau konsultasikan pilihan program studi bersama tim admisi kami.
+                Isi formulir minat untuk mendapatkan tindak lanjut resmi dari tim admisi, atau unduh brosur ringkas kami terlebih dahulu.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3.5 shrink-0">
               <Link
-                to="/pmb/auth"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#C89B3C] px-6 py-3.5 text-sm font-bold text-[#0F2A4A] transition-all hover:brightness-105"
+                to="/admisi"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FCB418] px-6 py-3.5 text-sm font-bold text-[#082854] transition-colors hover:bg-[#E5A10D]"
               >
                 Daftar Sekarang
                 <ArrowRight className="h-4 w-4" />
@@ -505,6 +539,7 @@ export function HomePage() {
               </Link>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

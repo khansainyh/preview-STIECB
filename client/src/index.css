@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #0F2A4A;
-  --color-primary-hover: #163B66;
-  --color-accent: #C89B3C;
+  /* Extracted directly from official Logo.png + Client Brief (Biru, Kuning, Beige) */
+  --color-primary: #082854;
+  --color-primary-hover: #00488C;
+  --color-primary-light: #00488C;
+  --color-accent: #FCB418;
+  --color-accent-hover: #E5A10D;
+  --color-beige: #F4EFE4;
+  --color-beige-soft: #FAF7F0;
   --color-bg: #FFFFFF;
-  --color-surface: #F6F7F9;
-  --color-border: #E2E5EB;
-  --color-text-primary: #1A202C;
+  --color-surface: #F4EFE4;
+  --color-border: #E5DEC9;
+  --color-text-primary: #132238;
   --color-text-secondary: #4A5568;
 }
 
@@ -27,20 +32,25 @@
   }
 }
 
-/* Custom utility classes backed by semantic tokens */
+/* Semantic utility classes */
 .bg-primary { background-color: var(--color-primary); }
 .hover\:bg-primary-hover:hover { background-color: var(--color-primary-hover); }
 .text-primary { color: var(--color-primary); }
 .border-primary { border-color: var(--color-primary); }
 
 .bg-accent { background-color: var(--color-accent); }
-.text-accent { color: var(--color-accent); }
+.hover\:bg-accent-hover:hover { background-color: var(--color-accent-hover); }
+.text-accent { color: #B87B00; }
+.text-accent-bright { color: var(--color-accent); }
 .border-accent { border-color: var(--color-accent); }
 
+.bg-beige { background-color: var(--color-beige); }
+.bg-beige-soft { background-color: var(--color-beige-soft); }
 .bg-surface { background-color: var(--color-surface); }
 .border-hairline { border-color: var(--color-border); }
 .text-ink { color: var(--color-text-primary); }
 .text-muted { color: var(--color-text-secondary); }
+.font-logo { font-family: 'Jost', 'Century Gothic', 'Futura', sans-serif; }
 
 @media print {
   .no-print {

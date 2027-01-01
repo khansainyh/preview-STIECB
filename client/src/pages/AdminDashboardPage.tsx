@@ -22,13 +22,14 @@ import { useApp } from '../context/AppContext';
 import { StatusBadge } from '../components/StatusBadge';
 import type { PmbApplication, PmbStatus, PostType } from '../types';
 
-type AdminTab = 'overview' | 'pmb' | 'cms' | 'prodi' | 'settings';
+type AdminTab = 'overview' | 'leads' | 'pmb' | 'cms' | 'prodi' | 'settings';
 
 export function AdminDashboardPage() {
   const {
     currentUser,
     logout,
     applications,
+    leads,
     studyPrograms,
     posts,
     siteSettings,
@@ -173,7 +174,8 @@ export function AdminDashboardPage() {
 
   const sidebarItems: { key: AdminTab; label: string; icon: typeof LayoutDashboard; visible: boolean }[] = [
     { key: 'overview', label: 'Dashboard Ringkas', icon: LayoutDashboard, visible: true },
-    { key: 'pmb', label: 'PMB / Pendaftar', icon: Users, visible: canViewPmb },
+    { key: 'leads', label: `Leads / Minat (${leads.length})`, icon: Users, visible: canViewPmb },
+    { key: 'pmb', label: 'PMB / Pendaftar', icon: FileText, visible: canViewPmb },
     { key: 'cms', label: 'CMS Konten', icon: Newspaper, visible: canViewCms },
     { key: 'prodi', label: 'Program Studi', icon: BookOpen, visible: isSuperAdmin },
     { key: 'settings', label: 'Pengaturan Situs', icon: Settings, visible: isSuperAdmin },
@@ -184,8 +186,8 @@ export function AdminDashboardPage() {
       {/* Sidebar */}
       <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-hairline bg-white">
         <div className="flex items-center gap-3 border-b border-hairline px-5 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
-            <GraduationCap className="h-5 w-5 text-accent" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF7F0] border border-hairline p-1">
+            <img src="/logo-mark.png" alt="Logo STIE Cendikia Bangsa" className="h-full w-full object-contain" />
           </div>
           <div className="leading-tight">
             <p className="text-sm font-bold text-primary">Admin Panel</p>
@@ -313,6 +315,49 @@ export function AdminDashboardPage() {
                 </p>
               </div>
             </motion.div>
+          )}
+
+          {/* LEADS / MINAT PMB */}
+          {activeTab === 'leads' && canViewPmb && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between rounded-xl border border-hairline bg-white p-4">
+                <p className="text-xs text-muted">
+                  Data calon mahasiswa yang mengisi Formulir Minat di halaman <strong>/admisi</strong>.
+                </p>
+                <span className="rounded-full bg-beige px-3 py-1 text-xs font-bold text-primary">
+                  {leads.length} Total Minat
+                </span>
+              </div>
+              <div className="overflow-x-auto rounded-xl border border-hairline bg-white">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-hairline bg-surface text-muted">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">Nama Lengkap</th>
+                      <th className="px-4 py-3 font-semibold">WhatsApp / Email</th>
+                      <th className="px-4 py-3 font-semibold">Asal Sekolah</th>
+                      <th className="px-4 py-3 font-semibold">Lulus</th>
+                      <th className="px-4 py-3 font-semibold">Minat Prodi</th>
+                      <th className="px-4 py-3 font-semibold">Pertanyaan / Tujuan</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-hairline">
+                    {leads.map((lead) => (
+                      <tr key={lead.id} className="hover:bg-surface/40">
+                        <td className="px-4 py-3 font-semibold text-primary">{lead.fullName}</td>
+                        <td className="px-4 py-3">
+                          <p className="font-medium text-ink">{lead.phoneWa}</p>
+                          <p className="text-[11px] text-muted">{lead.email || '-'}</p>
+                        </td>
+                        <td className="px-4 py-3 text-ink">{lead.originSchool}</td>
+                        <td className="px-4 py-3 text-muted">{lead.graduationYear}</td>
+                        <td className="px-4 py-3 text-ink">{lead.programInterest}</td>
+                        <td className="px-4 py-3 text-muted max-w-xs">{lead.purpose}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
 
           {/* PMB TABLE */}

@@ -65,17 +65,17 @@ export function PmbAuthPage() {
           <ArrowLeft className="h-4 w-4" /> Kembali ke Portal Utama
         </Link>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Auth Card */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+          {/* Left: Prominent Login / Register Card */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="lg:col-span-7 rounded-2xl border border-hairline bg-white p-6 sm:p-8 shadow-xs"
+            className="lg:col-span-8 rounded-2xl border border-hairline bg-white p-7 sm:p-10 shadow-sm"
           >
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
-                <GraduationCap className="h-5 w-5 text-accent" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF7F0] border border-hairline p-1.5">
+                <img src="/logo-mark.png" alt="Logo STIE Cendikia Bangsa" className="h-full w-full object-contain" />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-primary">Portal PMB Online</h1>
@@ -208,36 +208,36 @@ export function PmbAuthPage() {
             )}
           </motion.div>
 
-          {/* Right: Quick Demo Accounts for Client Preview */}
+          {/* Right: Compact Quick Demo Accounts */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, delay: 0.08, ease: 'easeOut' }}
-            className="lg:col-span-5 rounded-2xl border border-hairline bg-white p-6 sm:p-8 space-y-4"
+            className="lg:col-span-4 rounded-xl border border-hairline bg-beige-soft p-4 space-y-2.5"
           >
-            <div className="flex items-center gap-2 text-primary">
-              <ShieldCheck className="h-5 w-5 text-accent" />
-              <h2 className="text-base font-bold">Akses Cepat Preview (Mock Data)</h2>
+            <div className="flex items-center gap-1.5 text-primary">
+              <ShieldCheck className="h-4 w-4 text-accent" />
+              <h2 className="text-xs font-bold uppercase tracking-wider">Akses Demo (Preview)</h2>
             </div>
-            <p className="text-xs leading-relaxed text-muted">
-              Untuk keperluan demo ke klien, klik salah satu peran di bawah ini untuk langsung masuk tanpa mengetik ulang kredensial:
+            <p className="text-[11px] leading-relaxed text-muted">
+              Klik akun di bawah untuk langsung masuk tanpa mengetik kredensial:
             </p>
 
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {demoUsers.map((u) => (
                 <button
                   key={u.id}
                   type="button"
                   onClick={() => handleQuickLogin(u.email)}
-                  className="w-full rounded-xl border border-hairline bg-surface/60 p-3.5 text-left transition-colors hover:border-primary hover:bg-surface"
+                  className="w-full rounded-lg border border-hairline bg-white px-3 py-2 text-left transition-colors hover:border-primary"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-primary">{u.fullName}</span>
-                    <span className="rounded bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
+                    <span className="text-xs font-semibold text-primary truncate">{u.fullName}</span>
+                    <span className="shrink-0 rounded bg-beige px-1.5 py-0.5 text-[10px] font-bold text-primary">
                       {u.role}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-muted">{u.email}</p>
+                  <p className="text-[10px] text-muted truncate">{u.email}</p>
                 </button>
               ))}
             </div>
